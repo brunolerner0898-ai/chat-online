@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papo — Chat Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ TELA 1: ENTRADA ============ -->
+  <section id="tela-entrada" class="tela">
+    <div class="cartao">
+      <h1 class="logo">papo<span>.</span></h1>
+      <p class="subtitulo">Chat privado para você e seus amigos</p>
+
+      <!-- Aparece quando alguém abre um link de convite -->
+      <div id="convite-info" class="convite oculto"></div>
+
+      <label>Seu apelido
+        <input id="apelido" maxlength="24" placeholder="Ex: Bruno" autocomplete="off">
+      </label>
+
+      <!-- Criar sala (escondido quando veio de convite) -->
+      <div id="bloco-criar">
+        <label>Nome da sala
+          <input id="nome-sala" maxlength="40" placeholder="Ex: Galera da faculdade">
+        </label>
+        <label>Senha da sala <small>(opcional)</small>
+          <input id="senha-nova" type="password" maxlength="64" placeholder="Deixe vazio para sem senha">
+        </label>
+        <button id="btn-criar" class="btn">Criar sala</button>
+      </div>
+
+      <!-- Entrar em sala existente -->
+      <div id="bloco-entrar" class="oculto">
+        <label id="label-senha" class="oculto">Senha da sala
+          <input id="senha-entrar" type="password" maxlength="64">
+        </label>
+        <button id="btn-entrar" class="btn">Entrar na sala</button>
+        <button id="btn-voltar" class="btn-link">Criar uma sala nova</button>
+      </div>
+
+      <p id="erro" class="erro"></p>
+    </div>
+  </section>
+
+  <!-- ============ TELA 2: CHAT ============ -->
+  <section id="tela-chat" class="tela oculto">
+    <aside id="lateral">
+      <h1 class="logo pequeno">papo<span>.</span></h1>
+      <div class="sala-info">
+        <span class="rotulo">Sala</span>
+        <strong id="titulo-sala"></strong>
+      </div>
+      <button id="btn-convite" class="btn">🔗 Copiar convite</button>
+      <div class="rotulo">Online — <span id="qtd-online">0</span></div>
+      <ul id="lista-online"></ul>
+    </aside>
+
+    <main id="principal">
+      <header id="topo">
+        <button id="btn-menu" aria-label="Abrir menu">☰</button>
+        <strong id="titulo-sala-topo"></strong>
+      </header>
+
+      <div id="mensagens"></div>
+      <div id="digitando"></div>
+
+      <form id="form-msg">
+        <label id="btn-anexo" title="Enviar arquivo">
+          📎<input id="input-arquivo" type="file" hidden>
+        </label>
+        <textarea id="texto" rows="1" placeholder="Escreva uma mensagem..." maxlength="4000"></textarea>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </main>
+
+    <!-- Camada que aparece ao arrastar um arquivo para a tela -->
+    <div id="soltar-aqui" class="oculto">Solte para enviar</div>
+  </section>
+
+  <div id="aviso" class="aviso oculto"></div>
+
+  <!-- Biblioteca do Socket.IO (o próprio servidor entrega este arquivo) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
